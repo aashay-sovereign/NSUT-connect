@@ -1,5 +1,4 @@
 import React from "react";
-import { PageProps } from "next";
 import { getMentors } from "@/lib/supabase/data";
 import { MentorCard } from "@/components/mentors/mentor-card";
 import { MentorFilters } from "@/components/mentors/mentor-filters";
