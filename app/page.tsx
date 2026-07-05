@@ -269,7 +269,7 @@ export default async function LandingPage() {
               href="/login"
               className={cn(
                 buttonVariants({ size: "lg", variant: "outline" }),
-                "border-slate-700 text-white hover:bg-slate-800 rounded-xl px-8"
+                "border-white/70 bg-white/10 text-white hover:border-white hover:bg-white hover:text-slate-900 rounded-xl px-8"
               )}
             >
               Log In
