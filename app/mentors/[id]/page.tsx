@@ -3,19 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getMentorById } from "@/lib/supabase/data";
 import { MentorDetailsClient } from "@/components/mentors/mentor-details-client";
-import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   ChevronLeft,
   Briefcase,
-  GraduationCap,
-  Mail,
-  Calendar,
   Building,
   CheckCircle,
-  HelpCircle,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";

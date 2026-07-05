@@ -29,7 +29,7 @@ export function ForumFilters() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6" aria-busy={isPending}>
       {/* Category Tabs list */}
       <div className="w-full overflow-x-auto pb-1 scrollbar-thin">
         <Tabs
@@ -54,6 +54,7 @@ export function ForumFilters() {
       <div className="relative max-w-lg">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <Input
+          aria-label="Search discussions"
           placeholder="Search questions by keyword..."
           value={currentSearch}
           onChange={(e) => updateFilters("search", e.target.value)}

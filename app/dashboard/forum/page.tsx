@@ -20,7 +20,7 @@ import { cn } from "@/lib/utils";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import Link from "next/link";
-import { MessageSquare, Trash2, ArrowUpRight, ShieldAlert, Loader2, ShieldX } from "lucide-react";
+import { Trash2, ArrowUpRight, ShieldAlert, Loader2, ShieldX } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -32,6 +32,7 @@ export default function DashboardForumPage() {
   const { user } = useAuth();
   const [posts, setPosts] = useState<ForumPost[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   
   // Delete confirm dialog state
   const [deleteOpen, setDeleteOpen] = useState(false);
@@ -39,12 +40,13 @@ export default function DashboardForumPage() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchPosts = async () => {
-    setIsLoading(true);
     try {
       const data = await getForumPosts();
       setPosts(data);
-    } catch (e) {
-      console.error(e);
+      setLoadError(null);
+    } catch (error) {
+      console.error(error);
+      setLoadError("Forum posts could not be loaded. Please try again.");
       toast.error("Failed to load forum posts list");
     } finally {
       setIsLoading(false);
@@ -52,7 +54,27 @@ export default function DashboardForumPage() {
   };
 
   useEffect(() => {
-    fetchPosts();
+    let isCancelled = false;
+
+    void getForumPosts()
+      .then((data) => {
+        if (isCancelled) return;
+        setPosts(data);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (isCancelled) return;
+        console.error(error);
+        setLoadError("Forum posts could not be loaded. Please try again.");
+        toast.error("Failed to load forum posts list");
+      })
+      .finally(() => {
+        if (!isCancelled) setIsLoading(false);
+      });
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const confirmDelete = (post: ForumPost) => {
@@ -84,7 +106,7 @@ export default function DashboardForumPage() {
   const getFormattedDate = (dateStr: string) => {
     try {
       return format(new Date(dateStr), "MMM dd, yyyy");
-    } catch (e) {
+    } catch {
       return dateStr;
     }
   };
@@ -115,6 +137,23 @@ export default function DashboardForumPage() {
     return (
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex h-64 flex-col items-center justify-center gap-3 text-center" role="alert">
+        <p className="text-sm font-medium text-slate-600">{loadError}</p>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setIsLoading(true);
+            void fetchPosts();
+          }}
+        >
+          Try Again
+        </Button>
       </div>
     );
   }
@@ -192,6 +231,7 @@ export default function DashboardForumPage() {
                       <div className="flex items-center justify-end gap-1.5">
                         <Link
                           href={`/forum/${post.id}`}
+                          aria-label={`View ${post.title}`}
                           className={cn(
                             buttonVariants({ variant: "ghost", size: "icon" }),
                             "h-8 w-8 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50/50 rounded-lg"
@@ -201,6 +241,7 @@ export default function DashboardForumPage() {
                         </Link>
                         {canManage && (
                           <Button
+                            aria-label={`Delete ${post.title}`}
                             onClick={() => confirmDelete(post)}
                             variant="ghost"
                             size="icon"

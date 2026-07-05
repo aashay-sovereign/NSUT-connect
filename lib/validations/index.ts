@@ -33,7 +33,7 @@ export const mentorFormSchema = z.object({
   domain: z.string().min(1, "Please select a domain"),
   company: z.string().min(1, "Company is required"),
   role_title: z.string().min(1, "Role title is required"),
-  experience_years: z.coerce
+  experience_years: z
     .number()
     .min(0, "Experience must be 0 or more")
     .max(50, "Experience seems too high"),

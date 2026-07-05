@@ -15,7 +15,7 @@ export function ForumPostCard({ post }: ForumPostCardProps) {
   const getFormattedDate = (dateStr: string) => {
     try {
       return formatDistanceToNow(new Date(dateStr), { addSuffix: true });
-    } catch (e) {
+    } catch {
       return "recently";
     }
   };

@@ -23,22 +23,24 @@ import {
 } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { CalendarDays, Clock, User, CheckSquare, MessageSquare, Loader2, ShieldAlert } from "lucide-react";
+import { CalendarDays, Clock, Loader2, ShieldAlert } from "lucide-react";
 import { format } from "date-fns";
 
 export default function DashboardRequestsPage() {
   const { user } = useAuth();
   const [requests, setRequests] = useState<BookingRequest[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [updatingId, setUpdatingId] = useState<string | null>(null);
 
   const fetchRequests = async () => {
-    setIsLoading(true);
     try {
       const data = await getBookingRequests();
       setRequests(data);
-    } catch (e) {
-      console.error(e);
+      setLoadError(null);
+    } catch (error) {
+      console.error(error);
+      setLoadError("Booking requests could not be loaded. Please try again.");
       toast.error("Failed to load booking requests");
     } finally {
       setIsLoading(false);
@@ -46,7 +48,27 @@ export default function DashboardRequestsPage() {
   };
 
   useEffect(() => {
-    fetchRequests();
+    let isCancelled = false;
+
+    void getBookingRequests()
+      .then((data) => {
+        if (isCancelled) return;
+        setRequests(data);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (isCancelled) return;
+        console.error(error);
+        setLoadError("Booking requests could not be loaded. Please try again.");
+        toast.error("Failed to load booking requests");
+      })
+      .finally(() => {
+        if (!isCancelled) setIsLoading(false);
+      });
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const handleStatusChange = async (id: string, newStatus: BookingRequest["status"]) => {
@@ -86,7 +108,7 @@ export default function DashboardRequestsPage() {
   const getFormattedDate = (dateStr: string) => {
     try {
       return format(new Date(dateStr), "MMM dd, yyyy");
-    } catch (e) {
+    } catch {
       return dateStr;
     }
   };
@@ -123,6 +145,24 @@ export default function DashboardRequestsPage() {
     return (
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex h-64 flex-col items-center justify-center gap-3 text-center" role="alert">
+        <p className="text-sm font-medium text-slate-600">{loadError}</p>
+        <button
+          type="button"
+          onClick={() => {
+            setIsLoading(true);
+            void fetchRequests();
+          }}
+          className="rounded-lg border border-slate-200 px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+        >
+          Try Again
+        </button>
       </div>
     );
   }
@@ -216,9 +256,18 @@ export default function DashboardRequestsPage() {
                         <div className="w-32">
                           <Select
                             value={req.status}
-                            onValueChange={(val: any) => handleStatusChange(req.id, val)}
+                            onValueChange={(value) => {
+                              if (
+                                value === "Pending" ||
+                                value === "Accepted" ||
+                                value === "Rejected" ||
+                                value === "Completed"
+                              ) {
+                                handleStatusChange(req.id, value);
+                              }
+                            }}
                           >
-                            <SelectTrigger className={`h-8 border text-3xs font-bold rounded-lg ${getStatusStyle(req.status)}`}>
+                            <SelectTrigger aria-label={`Status for ${req.student_name}`} className={`h-8 border text-3xs font-bold rounded-lg ${getStatusStyle(req.status)}`}>
                               <SelectValue placeholder="Status" />
                             </SelectTrigger>
                             <SelectContent className="rounded-xl">

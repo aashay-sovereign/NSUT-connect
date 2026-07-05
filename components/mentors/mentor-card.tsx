@@ -6,7 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { Briefcase, Calendar, CheckCircle2, ChevronRight, GraduationCap } from "lucide-react";
+import { Briefcase } from "lucide-react";
 
 interface MentorCardProps {
   mentor: Mentor;

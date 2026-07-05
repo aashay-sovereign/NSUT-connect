@@ -38,26 +38,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    const savedUser = getCookie("mock_user");
-    if (savedUser) {
-      try {
-        setUser(JSON.parse(savedUser));
-      } catch (e) {
-        console.error("Failed to parse mock user cookie", e);
+    let isCancelled = false;
+
+    queueMicrotask(() => {
+      if (isCancelled) return;
+
+      const savedUser = getCookie("mock_user");
+      if (savedUser) {
+        try {
+          setUser(JSON.parse(savedUser));
+        } catch (error) {
+          console.error("Failed to parse mock user cookie", error);
+        }
+      } else {
+        // Default initial mock user for frictionless experience
+        const defaultUser: Profile = {
+          id: "u_student",
+          full_name: "John Doe (Demo)",
+          email: "john.doe@nsut.ac.in",
+          role: "student",
+          created_at: new Date().toISOString(),
+        };
+        setUser(defaultUser);
+        setCookie("mock_user", JSON.stringify(defaultUser));
       }
-    } else {
-      // Default initial mock user for frictionless experience
-      const defaultUser: Profile = {
-        id: "u_student",
-        full_name: "John Doe (Demo)",
-        email: "john.doe@nsut.ac.in",
-        role: "student",
-        created_at: new Date().toISOString(),
-      };
-      setUser(defaultUser);
-      setCookie("mock_user", JSON.stringify(defaultUser));
-    }
-    setIsLoading(false);
+      setIsLoading(false);
+    });
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const login = async (email: string, role: Profile["role"]): Promise<Profile> => {

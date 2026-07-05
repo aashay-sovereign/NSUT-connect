@@ -3,7 +3,7 @@ import { getForumPosts } from "@/lib/supabase/data";
 import { ForumPostCard } from "@/components/forum/forum-post-card";
 import { ForumFilters } from "@/components/forum/forum-filters";
 import { CreatePostDialog } from "@/components/forum/create-post-dialog";
-import { MessageSquare, Heart } from "lucide-react";
+import { MessageSquare } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

@@ -84,6 +84,7 @@ export default function SignupPage() {
                   <User className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
                   <Input
                     id="full_name"
+                    autoComplete="name"
                     placeholder="John Doe"
                     {...register("full_name")}
                     className="pl-9 h-10 border-slate-200 focus-visible:ring-indigo-500 rounded-xl"
@@ -102,6 +103,8 @@ export default function SignupPage() {
                   <Input
                     id="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     placeholder="name@nsut.ac.in"
                     {...register("email")}
                     className="pl-9 h-10 border-slate-200 focus-visible:ring-indigo-500 rounded-xl"
@@ -120,6 +123,7 @@ export default function SignupPage() {
                   <Input
                     id="password"
                     type="password"
+                    autoComplete="new-password"
                     placeholder="••••••••"
                     {...register("password")}
                     className="pl-9 h-10 border-slate-200 focus-visible:ring-indigo-500 rounded-xl"
@@ -134,10 +138,14 @@ export default function SignupPage() {
               <div className="space-y-1.5">
                 <Label htmlFor="role" className="text-xs font-semibold text-slate-700">I am joining as a:</Label>
                 <Select
-                  onValueChange={(val: any) => setValue("role", val)}
+                  onValueChange={(value) => {
+                    if (value === "student" || value === "mentor" || value === "admin") {
+                      setValue("role", value);
+                    }
+                  }}
                   defaultValue="student"
                 >
-                  <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+                  <SelectTrigger id="role" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
                     <SelectValue placeholder="Select Role" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">

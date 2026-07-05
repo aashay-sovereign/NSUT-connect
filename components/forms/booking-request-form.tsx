@@ -19,7 +19,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { SESSION_MODES } from "@/types";
-import { CalendarIcon, Loader2, Send } from "lucide-react";
+import { Loader2, Send } from "lucide-react";
 
 interface BookingRequestFormProps {
   mentorId: string;
@@ -177,10 +177,12 @@ export function BookingRequestForm({ mentorId, mentorName, onSuccess }: BookingR
         <div className="space-y-1.5">
           <Label htmlFor="preferred_time" className="text-xs font-semibold text-slate-700">Preferred Time Slot</Label>
           <Select
-            onValueChange={(value) => setValue("preferred_time", value)}
+            onValueChange={(value) => {
+              if (value !== null) setValue("preferred_time", value);
+            }}
             defaultValue=""
           >
-            <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+            <SelectTrigger id="preferred_time" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
               <SelectValue placeholder="Select a slot" />
             </SelectTrigger>
             <SelectContent className="rounded-xl">
@@ -201,10 +203,12 @@ export function BookingRequestForm({ mentorId, mentorName, onSuccess }: BookingR
         <div className="space-y-1.5">
           <Label htmlFor="session_mode" className="text-xs font-semibold text-slate-700">Session Mode</Label>
           <Select
-            onValueChange={(value) => setValue("session_mode", value)}
+            onValueChange={(value) => {
+              if (value !== null) setValue("session_mode", value);
+            }}
             defaultValue="Google Meet"
           >
-            <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+            <SelectTrigger id="session_mode" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
               <SelectValue placeholder="Mode" />
             </SelectTrigger>
             <SelectContent className="rounded-xl">

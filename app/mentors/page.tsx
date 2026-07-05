@@ -2,7 +2,7 @@ import React from "react";
 import { getMentors } from "@/lib/supabase/data";
 import { MentorCard } from "@/components/mentors/mentor-card";
 import { MentorFilters } from "@/components/mentors/mentor-filters";
-import { Compass, Users, Sparkles } from "lucide-react";
+import { Compass, Users } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 

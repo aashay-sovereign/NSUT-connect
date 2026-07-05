@@ -11,7 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { BookingRequestForm } from "@/components/forms/booking-request-form";
-import { Calendar, Briefcase, Mail, CheckCircle2, AlertCircle, XCircle } from "lucide-react";
+import { CheckCircle2, AlertCircle, XCircle } from "lucide-react";
 
 interface MentorDetailsClientProps {
   mentor: Mentor;

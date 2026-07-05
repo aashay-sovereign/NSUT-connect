@@ -121,10 +121,12 @@ export function CreatePostDialog() {
           <div className="space-y-1.5">
             <Label htmlFor="category" className="text-xs font-semibold text-slate-700">Category</Label>
             <Select
-              onValueChange={(val) => setValue("category", val)}
+              onValueChange={(value) => {
+                if (value !== null) setValue("category", value);
+              }}
               defaultValue=""
             >
-              <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+              <SelectTrigger id="category" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
                 <SelectValue placeholder="Select Category" />
               </SelectTrigger>
               <SelectContent className="rounded-xl">

@@ -50,6 +50,7 @@ export function MentorFilters() {
       <div className="relative flex-1">
         <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
         <Input
+          aria-label="Search mentors"
           placeholder="Search by name, company, role..."
           value={currentSearch}
           onChange={(e) => updateFilters("search", e.target.value)}
@@ -61,9 +62,11 @@ export function MentorFilters() {
       <div className="w-full md:w-56">
         <Select
           value={currentDomain}
-          onValueChange={(val) => updateFilters("domain", val)}
+          onValueChange={(value) => {
+            if (value !== null) updateFilters("domain", value);
+          }}
         >
-          <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+          <SelectTrigger aria-label="Filter by domain" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
             <SelectValue placeholder="All Domains" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">
@@ -81,9 +84,11 @@ export function MentorFilters() {
       <div className="w-full md:w-48">
         <Select
           value={currentAvailability}
-          onValueChange={(val) => updateFilters("availability", val)}
+          onValueChange={(value) => {
+            if (value !== null) updateFilters("availability", value);
+          }}
         >
-          <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+          <SelectTrigger aria-label="Filter by availability" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
             <SelectValue placeholder="Availability" />
           </SelectTrigger>
           <SelectContent className="rounded-xl">

@@ -28,7 +28,7 @@ export default async function ForumPostDetailPage({ params }: ForumPostDetailPag
   const getFormattedDate = (dateStr: string) => {
     try {
       return formatDistanceToNow(new Date(dateStr), { addSuffix: true });
-    } catch (e) {
+    } catch {
       return "recently";
     }
   };

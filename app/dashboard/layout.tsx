@@ -74,7 +74,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <Sheet open={isMobileOpen} onOpenChange={setIsMobileOpen}>
               <SheetTrigger
                 render={
-                  <Button variant="ghost" size="icon" className="h-9 w-9 text-slate-500 md:hidden" />
+                  <Button aria-label="Open dashboard navigation" variant="ghost" size="icon" className="h-9 w-9 text-slate-500 md:hidden" />
                 }
               >
                 <Menu className="h-5 w-5" />
@@ -171,7 +171,10 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
-                    <button className="flex items-center focus:outline-none" />
+                    <button
+                      aria-label="Open user menu"
+                      className="flex items-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
+                    />
                   }
                 >
                   <Avatar className="h-9 w-9 border border-indigo-50 shadow-sm ring-2 ring-indigo-50/50">

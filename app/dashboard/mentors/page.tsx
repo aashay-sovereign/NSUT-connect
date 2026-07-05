@@ -27,8 +27,6 @@ import {
   Plus,
   Pencil,
   Trash2,
-  Users,
-  Briefcase,
   AlertTriangle,
   Loader2,
   ShieldX,
@@ -39,6 +37,7 @@ export default function DashboardMentorsPage() {
   const { user } = useAuth();
   const [mentors, setMentors] = useState<Mentor[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [activeMentor, setActiveMentor] = useState<Mentor | null>(null);
   
@@ -48,12 +47,13 @@ export default function DashboardMentorsPage() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchMentors = async () => {
-    setIsLoading(true);
     try {
       const data = await getMentors();
       setMentors(data);
-    } catch (e) {
-      console.error(e);
+      setLoadError(null);
+    } catch (error) {
+      console.error(error);
+      setLoadError("Mentor profiles could not be loaded. Please try again.");
       toast.error("Failed to load mentors list");
     } finally {
       setIsLoading(false);
@@ -61,7 +61,27 @@ export default function DashboardMentorsPage() {
   };
 
   useEffect(() => {
-    fetchMentors();
+    let isCancelled = false;
+
+    void getMentors()
+      .then((data) => {
+        if (isCancelled) return;
+        setMentors(data);
+        setLoadError(null);
+      })
+      .catch((error: unknown) => {
+        if (isCancelled) return;
+        console.error(error);
+        setLoadError("Mentor profiles could not be loaded. Please try again.");
+        toast.error("Failed to load mentors list");
+      })
+      .finally(() => {
+        if (!isCancelled) setIsLoading(false);
+      });
+
+    return () => {
+      isCancelled = true;
+    };
   }, []);
 
   const handleEdit = (mentor: Mentor) => {
@@ -118,6 +138,23 @@ export default function DashboardMentorsPage() {
     return (
       <div className="flex h-64 items-center justify-center">
         <Loader2 className="h-8 w-8 animate-spin text-indigo-600" />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex h-64 flex-col items-center justify-center gap-3 text-center" role="alert">
+        <p className="text-sm font-medium text-slate-600">{loadError}</p>
+        <Button
+          variant="outline"
+          onClick={() => {
+            setIsLoading(true);
+            void fetchMentors();
+          }}
+        >
+          Try Again
+        </Button>
       </div>
     );
   }
@@ -197,6 +234,7 @@ export default function DashboardMentorsPage() {
                       <TableCell className="px-6 py-4 text-right">
                         <div className="flex items-center justify-end gap-1.5">
                           <Button
+                            aria-label={`Edit ${mentor.name}`}
                             onClick={() => handleEdit(mentor)}
                             variant="ghost"
                             size="icon"
@@ -205,6 +243,7 @@ export default function DashboardMentorsPage() {
                             <Pencil className="h-3.5 w-3.5" />
                           </Button>
                           <Button
+                            aria-label={`Delete ${mentor.name}`}
                             onClick={() => confirmDelete(mentor)}
                             variant="ghost"
                             size="icon"

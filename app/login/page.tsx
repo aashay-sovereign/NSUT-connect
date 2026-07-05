@@ -56,12 +56,6 @@ export default function LoginPage() {
 
   const autofillDemo = (role: "student" | "mentor" | "admin") => {
     setDemoRole(role);
-    const emailMap = {
-      student: "rahul.kumar@nsut.ac.in",
-      mentor: "aarav.sharma@google.com",
-      admin: "admin@nsut.ac.in",
-    };
-    // We can just use setValue or direct input since we're selecting demo roles
     toast.info(`Selected ${role} demo credentials. Click submit to log in.`);
   };
 
@@ -135,6 +129,8 @@ export default function LoginPage() {
                   <Input
                     id="email"
                     type="email"
+                    autoComplete="email"
+                    spellCheck={false}
                     placeholder="name@nsut.ac.in"
                     {...register("email")}
                     className="pl-9 h-10 border-slate-200 focus-visible:ring-indigo-500 rounded-xl"
@@ -153,6 +149,7 @@ export default function LoginPage() {
                   <Input
                     id="password"
                     type="password"
+                    autoComplete="current-password"
                     placeholder="••••••••"
                     {...register("password")}
                     className="pl-9 h-10 border-slate-200 focus-visible:ring-indigo-500 rounded-xl"
@@ -165,12 +162,16 @@ export default function LoginPage() {
 
               {/* Demo Role Selection Dropdown */}
               <div className="space-y-1.5">
-                <Label className="text-xs font-semibold text-slate-700">Select Login Role</Label>
+                <Label htmlFor="login_role" className="text-xs font-semibold text-slate-700">Select Login Role</Label>
                 <Select
                   value={demoRole}
-                  onValueChange={(val: any) => setDemoRole(val)}
+                  onValueChange={(value) => {
+                    if (value === "student" || value === "mentor" || value === "admin") {
+                      setDemoRole(value);
+                    }
+                  }}
                 >
-                  <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+                  <SelectTrigger id="login_role" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
                     <SelectValue placeholder="Select Role" />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">
@@ -204,7 +205,7 @@ export default function LoginPage() {
           </CardContent>
           <CardFooter className="justify-center border-t border-slate-100 bg-slate-50/50 rounded-b-2xl py-4">
             <p className="text-xs text-slate-500">
-              Don't have an account?{" "}
+              Don&apos;t have an account?{" "}
               <Link href="/signup" className="font-semibold text-indigo-600 hover:text-indigo-700 hover:underline">
                 Sign up
               </Link>

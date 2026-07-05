@@ -63,7 +63,7 @@ export function MentorForm({ mentor, onSuccess }: MentorFormProps) {
         toast.success(`Mentor profile ${isEdit ? "updated" : "created"} successfully!`);
         if (onSuccess) onSuccess();
       } else {
-        toast.error(response.error || "Failed to save profile. Please try again.");
+        toast.error("error" in response ? response.error : "Failed to save profile. Please try again.");
       }
     } catch (e) {
       console.error(e);
@@ -111,10 +111,12 @@ export function MentorForm({ mentor, onSuccess }: MentorFormProps) {
         <div className="space-y-1.5">
           <Label htmlFor="mentor_domain" className="text-xs font-semibold text-slate-700">Domain</Label>
           <Select
-            onValueChange={(val) => setValue("domain", val)}
+            onValueChange={(value) => {
+              if (value !== null) setValue("domain", value);
+            }}
             defaultValue={mentor?.domain || ""}
           >
-            <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+            <SelectTrigger id="mentor_domain" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
               <SelectValue placeholder="Domain" />
             </SelectTrigger>
             <SelectContent className="rounded-xl">
@@ -166,7 +168,7 @@ export function MentorForm({ mentor, onSuccess }: MentorFormProps) {
           <Input
             id="mentor_exp"
             type="number"
-            {...register("experience_years")}
+            {...register("experience_years", { valueAsNumber: true })}
             className="h-10 border-slate-200 focus-visible:ring-indigo-500 rounded-xl"
           />
           {errors.experience_years && (
@@ -178,10 +180,14 @@ export function MentorForm({ mentor, onSuccess }: MentorFormProps) {
         <div className="space-y-1.5">
           <Label htmlFor="mentor_avail" className="text-xs font-semibold text-slate-700">Availability</Label>
           <Select
-            onValueChange={(val: any) => setValue("availability", val)}
+            onValueChange={(value) => {
+              if (value === "Available" || value === "Limited" || value === "Not Available") {
+                setValue("availability", value);
+              }
+            }}
             defaultValue={mentor?.availability || "Available"}
           >
-            <SelectTrigger className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
+            <SelectTrigger id="mentor_avail" className="h-10 border-slate-200 focus:ring-indigo-500 rounded-xl">
               <SelectValue placeholder="Availability" />
             </SelectTrigger>
             <SelectContent className="rounded-xl">

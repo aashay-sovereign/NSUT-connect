@@ -2,7 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { getMentors, getBookingRequests, getForumPosts } from "@/lib/supabase/data";
 import { buttonVariants } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
@@ -14,7 +14,6 @@ import {
   ArrowRight,
   TrendingUp,
   Briefcase,
-  GraduationCap,
   ChevronRight,
   CheckCircle,
 } from "lucide-react";

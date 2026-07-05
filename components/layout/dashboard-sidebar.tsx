@@ -13,7 +13,6 @@ import {
   Shield,
   ArrowLeft,
 } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 
 export function DashboardSidebar() {
   const pathname = usePathname();

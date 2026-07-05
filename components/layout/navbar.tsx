@@ -18,7 +18,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { cn } from "@/lib/utils";
-import { GraduationCap, Menu, LogOut, LayoutDashboard, Users, MessageSquare, ShieldAlert } from "lucide-react";
+import { GraduationCap, Menu, LogOut, LayoutDashboard, ShieldAlert } from "lucide-react";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -122,7 +122,10 @@ export function Navbar() {
               <DropdownMenu>
                 <DropdownMenuTrigger
                   render={
-                    <button className="flex items-center gap-2 focus:outline-none group" />
+                    <button
+                      aria-label="Open user menu"
+                      className="flex items-center gap-2 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 group"
+                    />
                   }
                 >
                   <Avatar className="h-9 w-9 border border-indigo-100 ring-2 ring-indigo-50/50 transition-all group-hover:ring-indigo-100">
@@ -194,7 +197,7 @@ export function Navbar() {
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger
               render={
-                <Button variant="ghost" size="icon" className="h-10 w-10 text-slate-600" />
+                <Button aria-label="Open navigation menu" variant="ghost" size="icon" className="h-10 w-10 text-slate-600" />
               }
             >
               <Menu className="h-6 w-6" />

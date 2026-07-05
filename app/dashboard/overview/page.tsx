@@ -19,10 +19,6 @@ import {
   Clock,
   MessageSquare,
   ArrowRight,
-  TrendingUp,
-  Mail,
-  User,
-  GraduationCap,
 } from "lucide-react";
 import { format } from "date-fns";
 
@@ -59,7 +55,7 @@ export default async function DashboardOverviewPage() {
   const getFormattedDate = (dateStr: string) => {
     try {
       return format(new Date(dateStr), "MMM dd, yyyy");
-    } catch (e) {
+    } catch {
       return dateStr;
     }
   };
